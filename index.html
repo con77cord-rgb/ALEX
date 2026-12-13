@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alex | اطلب أونلاين</title>
+<meta name="claude:search" content="تطبيق طلب أونلاين لكافيه ومخبز: منيو كامل بالأصناف والأسعار، اختيار الحجم ونوع الحليب والإضافات، سلة مشتريات، دليفري أو استلام من الفرع، والدفع كاش أو تحويل. الطلب يتبعت على واتساب الفرع. شكل تطبيق موبايل بألوان القهوة.">
+<meta name="theme-color" content="#2B1A12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Alex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6EFE6,#17100C);--card:light-dark(#FFFFFF,#24180F);--ink:light-dark(#2B1A12,#F4E9DD);--mute:light-dark(#7A6558,#B9A594);--line:light-dark(#E7DACB,#3A2A1F);--brown:#2B1A12;--cara:#C8894E;--acc:#E0472B;--ok:#2F8F5B}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--cara);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#splash{position:fixed;inset:0;z-index:100;background:#1B110C;display:grid;place-items:center;color:#F4E9DD;cursor:pointer;clip-path:inset(0 0 0 0 round 0);transition:clip-path .9s cubic-bezier(.7,0,.2,1),opacity .4s .6s}
+#splash.out{clip-path:inset(0 0 100% 0 round 0 0 50% 50%);pointer-events:none}
+#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 40%,rgba(200,137,78,.22),transparent 70%);animation:glow 3.4s ease-out both}
+#splash .snow{position:fixed!important;inset:0!important}
+#splash .in{position:relative;display:grid;justify-items:center;text-align:center;padding:24px}
+#splash .spc{width:min(52vw,230px);height:auto;overflow:visible}
+#splash .halo{stroke-dasharray:520;stroke-dashoffset:520;animation:draw 1.4s .1s cubic-bezier(.6,0,.2,1) forwards}
+#splash .tst{transform-origin:100px 106px;animation:tIn 1.9s .15s cubic-bezier(.6,0,.15,1) both}
+#splash .tsto{stroke-dasharray:420;stroke-dashoffset:420;animation:draw .9s .2s ease-in-out forwards,ink .5s .95s ease forwards}
+#splash .crust{opacity:0;animation:fade .5s 1.2s forwards}
+#splash .bn{transform-origin:100px 112px;animation:bIn 1.9s .45s cubic-bezier(.6,0,.15,1) both,beat 2.6s 2.4s ease-in-out infinite}
+#splash .hat{transform-origin:70px 80px;opacity:0;animation:hat .8s 2.05s cubic-bezier(.3,1.5,.5,1) forwards}
+#splash .orn{opacity:0;transform-box:fill-box;transform-origin:50% 0;animation:orn .7s var(--d) cubic-bezier(.3,1.6,.5,1) forwards,sway 3s calc(var(--d) + .7s) ease-in-out infinite}
+#splash .holly{transform-origin:50% 50%;animation:orn .7s var(--d) cubic-bezier(.3,1.6,.5,1) forwards}
+#splash .xmt{margin-top:18px;font:italic 400 clamp(22px,6.4vw,32px)/1.2 'Playfair Display',Georgia,serif;color:#E2B24A;opacity:0;transform:scale(.9);animation:xm .9s 2.9s cubic-bezier(.2,1.2,.4,1) forwards;text-shadow:0 0 18px rgba(226,178,74,.35)}
+#splash .xmt em{color:#F4E9DD;font-size:.8em}
+#splash .snow{position:absolute;inset:-40px -20px;pointer-events:none;overflow:hidden}
+#splash .snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes hat{from{opacity:0;transform:translate(-10px,-40px) rotate(-25deg)}to{opacity:1;transform:none}}
+@keyframes orn{from{opacity:0;transform:translateY(-10px) scale(.3)}to{opacity:1;transform:none}}
+@keyframes sway{0%,100%{rotate:0deg}50%{rotate:6deg}}
+@keyframes xm{to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translate(var(--x),110vh)}}
+@keyframes tIn{0%{transform:rotate(-200deg) scale(.5);opacity:0}25%{opacity:1}100%{transform:none}}
+@keyframes bIn{0%{transform:rotate(540deg) scale(0)}70%{transform:rotate(-12deg) scale(1.08)}100%{transform:none}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#splash .spw{display:flex;gap:.02em;margin-top:26px;font:800 clamp(56px,17vw,104px)/1 'Playfair Display',Georgia,serif;letter-spacing:.14em}
+#splash .spw i{font-style:normal;display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(8px);animation:letter .9s cubic-bezier(.2,.8,.2,1) forwards}
+#splash .spl{width:0;height:1px;background:#C8894E;margin:14px 0 12px;animation:grow .8s 2.4s ease forwards}
+#splash .spt{font:italic 400 clamp(17px,4.6vw,24px)/1.3 'Playfair Display',Georgia,serif;letter-spacing:.04em;opacity:0;animation:fade .9s 2.55s ease forwards}
+#splash .spt span{color:#C8894E}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fill{to{transform:scale(1)}}
+@keyframes swirl{to{transform:rotate(360deg)}}
+@keyframes ink{to{fill-opacity:1}}
+@keyframes letter{to{opacity:1;transform:none;filter:none}}
+@keyframes grow{to{width:min(220px,60vw)}}
+@keyframes fade{to{opacity:.95}}
+@keyframes glow{from{opacity:0;transform:scale(.6)}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,400&display=swap" rel="stylesheet">
+<div id="splash" role="button" aria-label="Alex — Great Taste, Great Memories">
+ <div class="in">
+  <svg class="spc" viewBox="0 0 200 200" aria-hidden="true">
+   <circle class="halo" cx="100" cy="100" r="82" fill="none" stroke="rgba(200,137,78,.35)" stroke-width="1.2" transform="rotate(-90 100 100)"/>
+   <g class="tst">
+    <path class="tsto" d="M52 92c0-22 22-36 48-36s48 14 48 36c0 9-5 14-10 14v38c0 7-5 12-12 12H74c-7 0-12-5-12-12v-38c-5 0-10-5-10-14z" fill="#C8894E" fill-opacity="0" stroke="#C8894E" stroke-width="4" stroke-linejoin="round"/>
+    <path class="crust" d="M64 92c0-14 17-24 36-24s36 10 36 24" fill="none" stroke="#2B1A12" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+   </g>
+   <g class="bn">
+    <ellipse cx="100" cy="112" rx="16" ry="23" fill="#2B1A12"/>
+    <path d="M100 90c-7 13 7 31 0 45" stroke="#C8894E" stroke-width="4" fill="none" stroke-linecap="round"/>
+   </g>
+   <g class="xm">
+    <g class="orn" style="--d:1.5s"><line x1="38" y1="44" x2="38" y2="54" stroke="#C8894E" stroke-width="1"/><circle cx="38" cy="58" r="5" fill="#C62F2F"/><circle cx="36.5" cy="56.5" r="1.4" fill="#fff" opacity=".7"/></g>
+    <g class="orn" style="--d:1.65s"><line x1="162" y1="44" x2="162" y2="56" stroke="#C8894E" stroke-width="1"/><circle cx="162" cy="60" r="5" fill="#E2B24A"/><circle cx="160.5" cy="58.5" r="1.4" fill="#fff" opacity=".7"/></g>
+    <g class="orn" style="--d:1.8s"><path d="M24 118l4-3 4 3-1.5-4.6 3.8-2.8h-4.7L28 106l-1.6 4.6h-4.7l3.8 2.8z" fill="#E2B24A"/></g>
+    <g class="orn" style="--d:1.95s"><path d="M168 122l4-3 4 3-1.5-4.6 3.8-2.8h-4.7L172 110l-1.6 4.6h-4.7l3.8 2.8z" fill="#E2B24A"/></g>
+    <g class="orn holly" style="--d:2.1s"><path d="M100 186c-8-6-18-4-22 2 6 0 10 4 12 8 2-5 6-8 10-10zM100 186c8-6 18-4 22 2-6 0-10 4-12 8-2-5-6-8-10-10z" fill="#2E7D4F"/><circle cx="96" cy="187" r="3.2" fill="#C62F2F"/><circle cx="104" cy="187" r="3.2" fill="#C62F2F"/><circle cx="100" cy="183" r="3.2" fill="#C62F2F"/></g>
+   </g>
+   <g class="hat"><path d="M66 74c6-20 26-30 46-26 12 2 20 10 24 18-8-4-16-4-22 0l-48 12z" fill="#C62F2F"/><path d="M136 66c6 4 8 10 6 16" fill="none" stroke="#C62F2F" stroke-width="7" stroke-linecap="round"/><circle cx="143" cy="86" r="7" fill="#F7F3EE"/><path d="M60 80c20-10 52-16 80-10" stroke="#F7F3EE" stroke-width="10" stroke-linecap="round" fill="none"/></g>
+  </svg>
+  <div class="spw" dir="ltr"><i style="animation-delay:1.7s">A</i><i style="animation-delay:1.82s">L</i><i style="animation-delay:1.94s">E</i><i style="animation-delay:2.06s">X</i></div>
+  <div class="spl"></div>
+  <div class="spt" dir="ltr">Great Taste, <span>Great Memories</span></div>
+  <div class="xmt" dir="ltr">Merry Christmas <em>with</em> ALEX</div>
+  <div class="snow" aria-hidden="true"></div>
+ </div>
+</div>
+<script>const CFG_SEASON='christmas'; // غيّرها لـ '' بعد الموسم
+{const sp=document.getElementById('splash');let done=false;document.body.style.overflow='hidden';
+const go=()=>{if(done)return;done=true;sp.classList.add('out');document.body.style.overflow='';setTimeout(()=>sp.remove(),1000)};
+const sn=sp.querySelector('.snow');if(CFG_SEASON==='christmas'){for(let i=0;i<46;i++){const f=document.createElement('i');const z=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.35+Math.random()*.55};--x:${(Math.random()*60-30)}px;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*6}s`;sn.appendChild(f)}}
+else{sp.querySelectorAll('.xm,.hat,.xmt').forEach(e=>e.remove())}
+sp.addEventListener('click',go);setTimeout(go,matchMedia('(prefers-reduced-motion:reduce)').matches?1200:CFG_SEASON==='christmas'?4900:3900);}</script>
+
+<style>
+.hero{background:var(--brown);color:#F4E9DD;padding:calc(14px + env(safe-area-inset-top)) 0 0;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,22px);margin:22px 0 4px}
+.mark{width:clamp(112px,30vw,172px);height:auto;flex:none;overflow:visible;margin:-6px -8px}
+.hhalo{stroke-dasharray:6 8}
+.htsto{fill-opacity:1}
+.hbn{transform-origin:100px 112px;animation:beat 2.6s ease-in-out infinite}
+.horn{transform-box:fill-box;transform-origin:50% 0;animation:sway 3s ease-in-out infinite;animation-delay:var(--d)}
+.horn.holly{animation:none}
+.hhat{transform-origin:70px 80px;animation:hatw 4s ease-in-out infinite}
+@keyframes sway{0%,100%{rotate:0deg}50%{rotate:7deg}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes hatw{0%,100%{rotate:0deg}50%{rotate:-3deg}}
+.word{font-weight:900;font-size:clamp(64px,19vw,124px);letter-spacing:.06em;line-height:.9;font-family:Cairo;color:#F4E9DD;background:linear-gradient(100deg,#F4E9DD 40%,#E8B57F 50%,#F4E9DD 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4.5s ease-in-out infinite,rise .9s .15s both}
+.tag{text-align:center;font-size:clamp(30px,8vw,54px)!important;line-height:1.05!important;margin:14px 0 22px!important;font-weight:900;letter-spacing:.01em}
+.tag span{color:#C8894E}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-3deg)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes steam{0%{stroke-dashoffset:22;opacity:0}40%{opacity:.9}100%{stroke-dashoffset:-22;opacity:0}}
+@keyframes shine{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes pop{from{transform:scale(.4) rotate(-90deg);opacity:0}}
+@keyframes rise{from{transform:translateY(16px);opacity:0}}
+.top .sp{flex:1}
+.pill{background:rgba(255,255,255,.1);border-radius:99px;padding:6px 12px;font-size:13px;display:flex;align-items:center;gap:6px}
+.lang{color:#F4E9DD;font-weight:800;min-height:36px;min-width:52px;justify-content:center;font-family:Cairo,sans-serif}
+.hb{color:#F4E9DD;font-weight:700;min-height:36px;position:relative}.bd[hidden]{display:none!important}.bd{background:var(--acc);color:#fff;border-radius:99px;font-size:12px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.top{gap:8px}.top .pill{padding:6px 10px}
+@media(max-width:520px){#openPill{display:none}.hb [data-i]{font-size:13px}}
+.dot{width:8px;height:8px;border-radius:50%;background:#7BD88F}
+.hero p{margin:0 0 18px;opacity:.85;max-width:34em}
+.art{display:block;width:100%;height:auto;margin-top:6px}
+.hero .mode{margin:0 auto 8px}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.08);padding:5px;border-radius:16px;max-width:420px}
+.mode button{padding:11px;border-radius:12px;font-weight:700;color:#F4E9DD;min-height:44px}
+.mode button[aria-pressed=true]{background:var(--cara);color:#2B1A12}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <div class="top">
+   <span class="sp"></span>
+   <span class="pill" id="openPill"><span class="dot"></span><span data-i="pill">فرعين في سوهاج</span></span>
+   <button class="pill lang" id="lang" aria-label="Language">EN</button>
+   <button class="pill hb" id="myOrders"><span aria-hidden="true">🧾</span><span data-i="orders">طلباتي</span></button>
+   <button class="pill hb" id="hCart"><span aria-hidden="true">🛒</span><span data-i="cartS">السلة</span><span class="bd" id="hCount" hidden>0</span></button>
+  </div>
+  <div class="logo" dir="ltr">
+   <svg class="mark" viewBox="0 0 200 200" aria-hidden="true">
+   <circle class="hhalo" cx="100" cy="100" r="82" fill="none" stroke="rgba(200,137,78,.35)" stroke-width="1.2" transform="rotate(-90 100 100)"/>
+   <g class="htst">
+    <path class="htsto" d="M52 92c0-22 22-36 48-36s48 14 48 36c0 9-5 14-10 14v38c0 7-5 12-12 12H74c-7 0-12-5-12-12v-38c-5 0-10-5-10-14z" fill="#C8894E" fill-opacity="0" stroke="#C8894E" stroke-width="4" stroke-linejoin="round"/>
+    <path class="hcrust" d="M64 92c0-14 17-24 36-24s36 10 36 24" fill="none" stroke="#2B1A12" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+   </g>
+   <g class="hbn">
+    <ellipse cx="100" cy="112" rx="16" ry="23" fill="#2B1A12"/>
+    <path d="M100 90c-7 13 7 31 0 45" stroke="#C8894E" stroke-width="4" fill="none" stroke-linecap="round"/>
+   </g>
+   <g class="hxm">
+    <g class="horn" style="--d:1.5s"><line x1="38" y1="44" x2="38" y2="54" stroke="#C8894E" stroke-width="1"/><circle cx="38" cy="58" r="5" fill="#C62F2F"/><circle cx="36.5" cy="56.5" r="1.4" fill="#fff" opacity=".7"/></g>
+    <g class="horn" style="--d:1.65s"><line x1="162" y1="44" x2="162" y2="56" stroke="#C8894E" stroke-width="1"/><circle cx="162" cy="60" r="5" fill="#E2B24A"/><circle cx="160.5" cy="58.5" r="1.4" fill="#fff" opacity=".7"/></g>
+    <g class="horn" style="--d:1.8s"><path d="M24 118l4-3 4 3-1.5-4.6 3.8-2.8h-4.7L28 106l-1.6 4.6h-4.7l3.8 2.8z" fill="#E2B24A"/></g>
+    <g class="horn" style="--d:1.95s"><path d="M168 122l4-3 4 3-1.5-4.6 3.8-2.8h-4.7L172 110l-1.6 4.6h-4.7l3.8 2.8z" fill="#E2B24A"/></g>
+    <g class="horn holly" style="--d:2.1s"><path d="M100 186c-8-6-18-4-22 2 6 0 10 4 12 8 2-5 6-8 10-10zM100 186c8-6 18-4 22 2-6 0-10 4-12 8-2-5-6-8-10-10z" fill="#2E7D4F"/><circle cx="96" cy="187" r="3.2" fill="#C62F2F"/><circle cx="104" cy="187" r="3.2" fill="#C62F2F"/><circle cx="100" cy="183" r="3.2" fill="#C62F2F"/></g>
+   </g>
+   <g class="hhat"><path d="M66 74c6-20 26-30 46-26 12 2 20 10 24 18-8-4-16-4-22 0l-48 12z" fill="#C62F2F"/><path d="M136 66c6 4 8 10 6 16" fill="none" stroke="#C62F2F" stroke-width="7" stroke-linecap="round"/><circle cx="143" cy="86" r="7" fill="#F7F3EE"/><path d="M60 80c20-10 52-16 80-10" stroke="#F7F3EE" stroke-width="10" stroke-linecap="round" fill="none"/></g>
+  </svg>
+   <b class="word">ALEX</b>
+  </div>
+  <h1 class="tag">Great Taste<br><span>Great Memories</span></h1>
+  <div class="mode" role="group" aria-label="طريقة الاستلام">
+   <button id="mDel" aria-pressed="true" data-i="del">🛵 دليفري</button>
+   <button id="mPick" aria-pressed="false" data-i="pick">🏪 استلام من الفرع</button>
+  </div>
+ </div>
+ <svg class="art" viewBox="0 0 1000 160" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 120 Q250 70 500 110 T1000 95 V160 H0Z" fill="#3D271B"/>
+  <g transform="translate(760 18)"><path d="M0 40h110l-12 96H12z" fill="#F4E9DD"/><path d="M110 58c30 0 30 46 0 46" fill="none" stroke="#F4E9DD" stroke-width="10"/><ellipse cx="55" cy="40" rx="55" ry="10" fill="#6B4430"/><path d="M38 28c-10-14 10-18 0-32M62 28c-10-14 10-18 0-32" stroke="#C8894E" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  <g transform="translate(560 70)"><path d="M0 50c0-34 30-50 70-50s70 16 70 50z" fill="#C8894E"/><path d="M18 46c10-26 30-36 52-36M60 46c6-20 20-30 40-30M96 48c4-14 14-20 28-20" stroke="#8A5530" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+  <path d="M0 160V140 Q500 112 1000 136 V160Z" fill="var(--bg)"/>
+ </svg>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 6px;border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px}
+.search input{border:0;background:none;flex:1;padding:12px 0;font-size:16px;outline:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px;min-height:40px;white-space:nowrap}
+.cats button[aria-current=true]{background:var(--brown);color:#F4E9DD;border-color:var(--brown)}
+:root[data-theme=dark] .cats button[aria-current=true]{background:var(--cara);color:#2B1A12}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cats button[aria-current=true]{background:var(--cara);color:#2B1A12}}
+</style>
+<nav class="bar">
+ <div class="wrap">
+  <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="دوّر على لاتيه، كرواسون، موهيتو…" autocomplete="off"></label>
+  <div class="cats" id="cats" role="tablist"></div>
+ </div>
+</nav>
+
+<style>
+main{padding-top:8px}
+.sec h2{font-size:22px;margin:22px 0 4px;font-weight:800}
+.sec>p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px}
+.item{display:flex;gap:12px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;min-height:84px;width:100%}
+.ic{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:28px}
+.item .t{flex:1}
+.item .n{font-weight:700;line-height:1.3}
+.item .d{font-size:13px;color:var(--mute);line-height:1.4}
+.item .pr{font-weight:800;color:var(--cara);font-size:15px;margin-top:2px}
+.add{flex:none;width:40px;height:40px;border-radius:12px;background:var(--brown);color:#F4E9DD;font-size:22px;display:grid;place-items:center}
+:root[data-theme=dark] .add{background:var(--cara);color:#2B1A12}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .add{background:var(--cara);color:#2B1A12}}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.note{font-size:12px;color:var(--mute);margin:26px 0 0}
+</style>
+<main class="wrap" id="menu"></main>
+
+<style>
+.cartbar{position:fixed;inset-inline:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);pointer-events:none}
+.cartbar button{pointer-events:auto;display:flex;align-items:center;gap:12px;width:100%;max-width:560px;margin:0 auto;background:var(--acc);color:#fff;border-radius:18px;padding:14px 18px;font-weight:800;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);min-height:56px}
+.cartbar .c{background:rgba(255,255,255,.22);border-radius:10px;padding:2px 10px}
+.cartbar .sp{flex:1;text-align:start}
+.cartbar[hidden]{display:none}
+</style>
+<div class="cartbar" id="cartbar" hidden><button id="openCart"><span class="c" id="cCount">0</span><span class="sp" data-i="viewCart">عرض السلة</span><span id="cTotal">0 ج</span></button></div>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(20,10,5,.55)}
+.sheet .pn{position:absolute;inset-inline:0;bottom:0;max-height:92vh;overflow:auto;background:var(--bg);border-radius:24px 24px 0 0;padding:8px 18px calc(18px + env(safe-area-inset-bottom));max-width:620px;margin:0 auto;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 10px}
+.ph{display:flex;align-items:center;gap:12px}
+.ph h3{margin:0;font-size:22px;line-height:1.25;flex:1}
+.x{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:20px}
+.grp{margin:16px 0 0}
+.grp h4{margin:0 0 8px;font-size:15px;display:flex;gap:8px;align-items:baseline}
+.grp h4 small{color:var(--mute);font-weight:400;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;min-height:44px;font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}
+.chip i{font-style:normal;color:var(--mute);font-weight:400;font-size:12px}
+.chip[aria-pressed=true]{border-color:var(--cara);background:color-mix(in srgb,var(--cara) 18%,var(--card))}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:22px;font-weight:700}
+.qty span{min-width:32px;text-align:center;font-weight:800;font-size:18px}
+.foot{display:flex;gap:10px;align-items:center;margin-top:18px;position:sticky;bottom:0;background:var(--bg);padding-top:10px}
+.big{flex:1;background:var(--acc);color:#fff;border-radius:16px;padding:14px;font-weight:800;font-size:16px;min-height:54px}
+.big:disabled{opacity:.5}
+textarea,input.f,select.f{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;font-size:16px}
+label.l{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.line{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .t{flex:1}
+.line .n{font-weight:700}
+.line .o{font-size:13px;color:var(--mute)}
+.sum{display:grid;gap:4px;margin:14px 0;font-size:15px}
+.sum div{display:flex;justify-content:space-between}
+.sum .tot{font-weight:900;font-size:19px}
+.pay{display:grid;gap:8px}
+.pay button{display:flex;gap:10px;align-items:center;text-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px;min-height:56px}
+.pay button[aria-pressed=true]{border-color:var(--cara);background:color-mix(in srgb,var(--cara) 18%,var(--card))}
+.pay button:disabled{opacity:.55}
+.pay b{display:block}.pay small{color:var(--mute)}
+.box{background:var(--card);border:1px dashed var(--cara);border-radius:14px;padding:12px;margin-top:8px;font-size:14px}
+.bk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--line)}.bk span{color:var(--mute);font-size:13px;min-width:6.5em}.bk b{flex:1;overflow-wrap:anywhere}.cp{border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;font-weight:700;background:var(--bg)}.st{margin:8px 0 0;padding-inline-start:20px;font-size:13px}
+.la button{font-size:13px;color:var(--acc);font-weight:700;padding:6px 0;min-height:36px}
+.lnk{color:var(--acc);font-weight:700;padding:8px 0;min-height:44px}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin:10px 0}
+.ord ul{margin:6px 0;padding-inline-start:18px;font-size:14px}.ord .o{font-size:13px;color:var(--mute)}
+.oh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.oa{display:flex;gap:8px;margin-top:8px}.oa .btn2{flex:1;min-height:44px}
+.tg{font-size:12px;border-radius:99px;padding:2px 10px;background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok);font-weight:700}.tg.cancel{background:color-mix(in srgb,var(--acc) 15%,transparent);color:var(--acc)}
+.err{color:var(--acc);font-size:13px;margin-top:6px}
+pre.msg{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font:13px/1.6 Cairo,sans-serif;max-height:40vh;overflow:auto}
+.btn2{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px;font-weight:700;min-height:48px;width:100%}
+a.big{display:block;text-align:center;text-decoration:none}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="bg" data-close></div><div class="pn" id="pn"></div></div>
+
+<script>
+{
+/* ====== إعدادات الفرع — عدّلها من هنا ====== */
+const CFG={
+  branches:[ // كل فرع ورقم واتساب بتاعه بالصيغة الدولية بدون +
+    {id:'gom',name:'أليكس الجمهورية',name_en:'Alex El Gomhoreya',address:'٥ شارع الجمهورية بعد بيت الرحمة، سوهاج',address_en:'5 El Gomhoreya St., after Beit El Rahma, Sohag',whatsapp:'201289997888'},
+    {id:'shb',name:'أليكس الشبان',name_en:'Alex El Shoban',address:'',address_en:'',whatsapp:'201288866699'}
+  ],
+  bank:{name:'ALEX FOR HOT DRINKS',bank_ar:'كريدي أجريكول',bank_en:'Crédit Agricole Egypt',account:'11018180305947',iban:'EG830036000100011018180305947'},
+  deliveryFee:null,                 // رقم ثابت، أو null = يتحدد عند التأكيد
+  minOrder:0,
+  visaReady:false                   // true لما يتفعل حساب Paymob/Fawry
+};
+
+/* ====== المنيو (من نقطة البيع في Netwiz — فرع Alex) ====== */
+const M=[ // كامل/خالي/كريمر = r ، نباتي (جوز هند/خ لاكتوز/شوفان/لوز) = p
+ ['هوت كوفي','☕','#F1E2CF',[
+  ['اسبريسو','',{'الحجم':[['سنجل',45],['دبل',60]]}],
+  ['امريكانو','',60],['بيينا كوفي','',62],['فيينا كوفي','',65],['ليكسي','',123],
+  ['دابل شوت','',{'الحجم':[['ميديوم',95],['لارج',115]]}],
+  ['كابتشينو','',{milk:{'ميديوم':[80,107],'لارج':[83,110]}}],
+  ['لاتيه','',{milk:{'ميديوم':[80,110],'لارج':[83,115]}}],
+  ['سبانيش لاتيه','',{milk:{'ميديوم':[100,125],'لارج':[110,140]}}],
+  ['اسبانيش باستاشيو','',{milk:{'':[110,130]}}],
+  ['فلات وايت','',{milk:{'':[98,125]}}],
+  ['كورتادو','',{milk:{'':[63,80]}}],
+  ['ميكاتو','',{milk:{'سنجل':[50,55],'دبل':[65,70]}},'النوع'],
+  ['موكاتشينو','',{milk:{'دارك':[88,115],'وايت':[90,115]}},'النوع'],
+  ['هوت شوكليت','',{milk:{'دارك':[88,115],'وايت':[90,115]}},'النوع'],
+  ['هوت ماتشا','',{milk:{'':[80,110]}}],
+  ['هوت اوريو','',{milk:{'':[108,130]},nocream:1}]
+ ],'drink'],
+ ['نسكافيه','🥛','#EFE3D3',[
+  ['نسكافيه بلاك','',{'الحجم':[['ميديوم',58],['لارج',63]]}],
+  ['نسكافيه ميلكي','',{milk:{'ميديوم':[83,105,85],'لارج':[88,115,90]}}]
+ ],'drink'],
+ ['قهوة تركي','🫖','#EADBC8',[
+  ['قهوة تركي','بن طازة بتحميصك وسكرك',{turk:1}]
+ ]],
+ ['قهوة فرنساوي','☕','#EADBC8',[
+  ['قهوة فرنساوي','بالحليب اللي تحبه',{french:1}]
+ ]],
+ ['قهوة بندق','🌰','#E8D6BF',[
+  ['قهوة بندق','',{sugar:58}]
+ ]],
+ ['ايس كوفي','🧊','#DCEBF2',[
+  ['ايس لاتيه','',{milk:{'':[75,95]},iced:1}],
+  ['ايس كراميل','',{milk:{'':[80,100]},iced:1}],
+  ['ايس سبانيش لاتيه','',{milk:{'':[78,98]},iced:1}],
+  ['ايس سبانيش بستاشيو','',{milk:{'':[93,113]},iced:1}],
+  ['ايس ماتشا','',{milk:{'':[80,100]},iced:1}],
+  ['ايس موكا','',{milk:{'دارك':[80,100],'وايت':[80,100]},iced:1},'النوع'],
+  ['ايس دابل شوت','',{'الحجم':[['ميديوم',95],['لارج',115]]}],
+  ['ايس بينا سبانيش','',85],['انرجي كوفي','',120]
+ ],'drink'],
+ ['فرابيه','🥤','#E5DDF0',[
+  ['فرابيه لاتيه','',95],['فرابيه كراميل','',95],['فرابيه ماتشا','',95],['فرابيه موكا','',{'النوع':[['دارك',95],['وايت',95]]}],
+  ['فرابيه باستاشيو','',130],['فرابيه لوتس','',130],['سويت بوتيتو فرابيه','',100],['فرابيه بنانا اسبانيش','',140]
+ ],'drink'],
+ ['ميلك شيك','🍨','#F6DDE4',[
+  ['ميلك شيك فانيليا','',95],['ميلك شيك شوكلت','',95],['ميلك شيك فراولة','',95],['ميلك شيك مانجو','',95],['ميلك شيك كاراميل','',95],['ميلك شيك قهوة','',95],['ميلك شيك اوريو','',95],['ميلك شيك بندق','',95],['ميلك شيك اناناس','',95],['ميلك شيك خوخ','',95],['ميلك شيك بلوبيري','',95],['ميلك شيك باشون فروت','',95],
+  ['ميلك شيك نوتيلا','',108],['ميلك شيك لوتس','',108],['ميلك شيك بستاشيو','',108],['ميلك شيك كيت كات','',108]
+ ],'drink'],
+ ['سموزي','🍓','#FBE0D6',[
+  ['سموزي فراولة','',90],['سموزي مانجو','',90],['سموزي كيوي','',90],['سموزي خوخ','',90],['سموزي اناناس','',90],['سموزي بلوبيري','',90],['سموزي باشون فروت','',90],['سموزي بلو ليمون','',90],['سموزي ليمون نعناع','',90],['سموزي بيناكولادا','',90],['سموزي ريتشي','',115]
+ ]],
+ ['صودا وموهيتو','🍹','#D9F0E3',[
+  ['موهيتو كلاسيك','',68],['موهيتو فراولة','',80],['موهيتو مانجو','',80],['موهيتو كيوي','',80],['موهيتو خوخ','',80],['موهيتو اناناس','',80],['موهيتو بلوبيري','',80],['موهيتو باشون فروت','',80],
+  ['موهيتو ريد بول','',115],['بلوباشون الكتريك','',80],['صن شاين','',75],['ليمون سكواش','',75]
+ ]],
+ ['عصائر فريش','🍌','#FDF0C8',[
+  ['عصير مانجو','',90],['عصير فراولة','',90],['عصير جوافة','',90],['عصير موز','',90]
+ ]],
+ ['شاي ومشروبات شتوي','🍵','#E3EBD5',[
+  ['شاي','',25],['شاي ايرلي جراي','',25],['شاي اخضر نعناع','',30],['شاي فليفر','',30],['شاي لاتيه','',35],
+  ['سحلب','',65],['حمص شام','',65],['ابل سيدر','',70]
+ ]],
+ ['بيكري وساندوتشات','🥪','#F3DFC4',[
+  ['نيويورك','ساندوتش بالعيش اللي تختاره',{sand:'ny'}],
+  ['تكساس','ساندوتش بالعيش اللي تختاره',{sand:'tx'}],
+  ['نيو مكسيكو','',{'العيش':[['باجيت ابيض',120],['باجيت بني',120],['باجيت كرافت',120],['بيجل',120],['توست ابيض',120],['توست بني',120],['راب',120],['ساور دوف',120],['شياباتا',120],['فوكاتشا',120]]}],
+  ['اليكس بيري','',{'النوع':[['اتشيز',110],['استريكي',125]],'العيش':[['توست بني',0],['ساور دوف',0]]}],
+  ['سموكد سالمون','',{'العيش':[['باجيت كرافت',220],['لوف بني',220]]}],
+  ['تونة ساندوتش','',{'العيش':[['باجيت بني',140],['باجيت كرافت',140]]}],
+  ['كرواسون سادة','',70],['كرواسون مكس جبن','',90],['كرواسون تركي','',105],['كرواسون سلامي','',105],['كرواسون مكس','',105],['كرواسون بيبروني','',120],['كرواسون بيف بيكون','',120],['كرواسون تركي فص','',140],['كرواسون روزبيف','',140],['كرواسون مكس فص','',140]
+ ],'food'],
+ ['سلطات','🥗','#DDEFD2',[
+  ['جرين سلاط','',90],['تونة سلاط','',170],['سيزار سلاط','',190],['باسطا تونة سلاط','',190]
+ ],'food'],
+ ['ديزيرت','🍰','#F7DCE0',[
+  ['وافل','',{'الطعم':[['كراميل',75],['اي تيلا',85],['نوتيلا',140],['لوتس',140],['بستاشيو',140],['ميكس',140]]}],
+  ['دونتس','',{'الطعم':[['كراميل',70],['اي تيلا',70],['نوتيلا',90],['بستاشيو',90],['لوتس',100]]}],
+  ['كرواسون حلو','',{'الطعم':[['كراميل',85],['نوتيلا',110],['بستاشيو',110],['لوتس',120]]}],
+  ['اليكس بايتس','',{'الطعم':[['كراميل',70],['اي تيلا',70],['بستاشيو',90],['نوتيلا',100],['لوتس',110]]}],
+  ['اليكس رول','',{'الطعم':[['بستاشيو',120],['نوتيلا',140],['مكس',140]]}],
+  ['امستردام توست','',{'الطعم':[['بستاشيو',85],['نوتيلا',90],['مكس',90]]}],
+  ['تراميسو','',100],['ترافل شوكليت','',100],['ريد فيلفت','',110],['تشيز كيك بلوبيري','',120],['كيك مانجو موس','',85],['اورنج كيك','',75],['ماربل كيك','',70],['فرينش كرواسون توست','',95],
+  ['مافين','',{'الطعم':[['شوكليت',80],['بلوبيري',80],['اورنج',80],['شوكليت بندق',85],['تفاح وقرفة',85],['لوتس',95]]}],
+  ['كوكيز','',{'الطعم':[['شوكليت',70],['فانيليا',70]]}]
+ ]],
+ ['مشروبات وسناكس','🥫','#E6E6EA',[
+  ['ريد بول','',75],['في كولا','',30],['في كولا دايت','',30],['مياه','',10],
+  ['بروتين بار','',50],['بروتين بار ميلتي','',70],['ليجند بروتين بار','',70],['عصير فيت او','',30]
+ ]]
+];
+const SAND={breads:['باجيت بني','باجيت كرافت','بيجل','توست ابيض','توست بني','راب','ساور دوف','شياباتا','فوكاتشا'],
+ fill:['تركي عادي','سلامي','مكس عادي','بيبروني','بيف بيكون','تركي فص','روزبيف','مكس فص','مكس اختياري'],
+ ny:[90,90,90,100,100,120,120,120,160], tx:[105,105,105,120,120,140,140,140,160]};
+const SUGAR=['سادة','ع الريحة','مظبوط','زيادة','مانو','كراميل'];
+const MILK_R=['كامل الدسم','خالي الدسم','كريمر'], MILK_P=['جوز هند','خالي اللاكتوز','شوفان','لوز'];
+const EX_DRINK=[['شوت اسبريسو',22],['فليفر فانيليا',20],['فليفر كراميل',20],['فليفر بندق',20],['صوص كراميل',20],['صوص شوكليت',20],['صوص وايت شوكليت',20],['صوص نوتيلا',45],['صوص لوتس',45],['كريمة',20],['بولة ايس كريم',20]];
+const EX_FOOD=[['بيضة اكسترا',20],['سالمون اكسترا',60]];
+
+/* build product list */
+const P=[];let id=0;
+M.forEach(([cat,ic,col,items,kind],ci)=>items.forEach(([n,d,spec,gl])=>{
+ const p={id:'p'+(id++),cat:ci,ic,col,n,d,kind,groups:[]};
+ if(typeof spec==='number'){p.base=spec}
+ else if(spec.milk){
+  const keys=Object.keys(spec.milk);
+  if(keys.length>1||keys[0]) p.groups.push({t:gl||'الحجم',o:keys.map(k=>[k,0])});
+  const mo=spec.iced?['كامل الدسم','خالي الدسم']:MILK_R.filter(m=>!(spec.nocream&&m==='كريمر'));
+  p.groups.push({t:'الحليب',o:[...mo,...MILK_P].map(m=>[m,0])});
+  p.price=sel=>{const k=keys.length>1||keys[0]?sel[0]:'';const v=spec.milk[k];const m=sel[1];
+   return MILK_P.includes(m)?v[1]:(m==='كريمر'&&v[2])?v[2]:v[0]};
+ } else if(spec.sand){
+  const pr=SAND[spec.sand];
+  p.groups.push({t:'العيش',o:SAND.breads.map(b=>[b,0])},{t:'الحشوة',o:SAND.fill.map((f,i)=>[f,pr[i]])});
+ } else if(spec.turk){
+  p.groups.push({t:'الحجم',o:[['سنجل',40],['دبل',45]]},{t:'التحميص',o:['فاتح','وسط','غامق','محوج'].map(x=>[x,0])},{t:'السكر',o:SUGAR.map(x=>[x,0])},{t:'الكوب',o:[['كوب 4',0],['كوب 8',0]],hideIf:[0,'دبل']});
+ } else if(spec.french){
+  p.groups.push({t:'التحميص',o:['فاتح','وسط','غامق'].map(x=>[x,0])},{t:'السكر',o:SUGAR.map(x=>[x,0])},{t:'الحليب',o:[['كامل الدسم',58],['كريمر',58],...MILK_P.map(m=>[m,78])]});
+ } else if(spec.sugar){
+  p.groups.push({t:'السكر',o:SUGAR.map(x=>[x,spec.sugar])});
+ } else {
+  for(const [t,o] of Object.entries(spec)) p.groups.push({t,o});
+ }
+ if(kind==='drink') p.extras=EX_DRINK; if(kind==='food') p.extras=EX_FOOD;
+ p.from=fromPrice(p); P.push(p);
+}));
+function price(p,sel){ if(p.price) return p.price(sel); if(p.base!=null) return p.base; return p.groups.reduce((a,g,i)=>a+(g.o.find(o=>o[0]===sel[i])||[0,0])[1],0)}
+function fromPrice(p){ if(p.base!=null) return [p.base,p.base];
+ const opts=p.groups.map(g=>g.o.map(o=>o[0])); let lo=1e9,hi=0;
+ const rec=(i,s)=>{ if(i===opts.length){const v=price(p,s);lo=Math.min(lo,v);hi=Math.max(hi,v);return}
+  const lim=opts[i].length>12?opts[i].slice(0,12):opts[i]; for(const o of lim) rec(i+1,[...s,o]) };
+ if(p.groups.length<=4&&opts.reduce((a,o)=>a*o.length,1)<6000) rec(0,[]); else {lo=price(p,opts.map(o=>o[0]));hi=lo}
+ return [lo,hi]; }
+
+/* ====== اللغة / Language ====== */
+const EN={"هوت كوفي":"Hot coffee","نسكافيه":"Nescafé","قهوة تركي":"Turkish coffee","قهوة فرنساوي":"French coffee","قهوة بندق":"Hazelnut coffee","ايس كوفي":"Iced coffee","فرابيه":"Frappé","ميلك شيك":"Milkshakes","سموزي":"Smoothies","صودا وموهيتو":"Soda & mojito","عصائر فريش":"Fresh juices","شاي ومشروبات شتوي":"Tea & winter drinks","بيكري وساندوتشات":"Bakery & sandwiches","سلطات":"Salads","ديزيرت":"Desserts","مشروبات وسناكس":"Drinks & snacks","اسبريسو":"Espresso","الحجم":"Size","سنجل":"Single","دبل":"Double","شوت اسبريسو":"Espresso shot","فليفر فانيليا":"Vanilla flavor","فليفر كراميل":"Caramel flavor","فليفر بندق":"Hazelnut flavor","صوص كراميل":"Caramel sauce","صوص شوكليت":"Chocolate sauce","صوص وايت شوكليت":"White chocolate sauce","صوص نوتيلا":"Nutella sauce","صوص لوتس":"Lotus sauce","كريمة":"Whipped cream","بولة ايس كريم":"Ice cream scoop","امريكانو":"Americano","بيينا كوفي":"Bienna coffee","فيينا كوفي":"Vienna coffee","ليكسي":"Lexi","دابل شوت":"Double shot","ميديوم":"Medium","لارج":"Large","كابتشينو":"Cappuccino","الحليب":"Milk","كامل الدسم":"Full cream","خالي الدسم":"Skimmed","كريمر":"Creamer","جوز هند":"Coconut","خالي اللاكتوز":"Lactose-free","شوفان":"Oat","لوز":"Almond","لاتيه":"Latte","سبانيش لاتيه":"Spanish latte","اسبانيش باستاشيو":"Spanish pistachio","فلات وايت":"Flat white","كورتادو":"Cortado","ميكاتو":"Macchiato","النوع":"Type","موكاتشينو":"Mochaccino","دارك":"Dark","وايت":"White","هوت شوكليت":"Hot chocolate","هوت ماتشا":"Hot matcha","هوت اوريو":"Hot Oreo","نسكافيه بلاك":"Nescafé black","نسكافيه ميلكي":"Nescafé milky","بن طازة بتحميصك وسكرك":"Freshly ground, your roast and sugar","التحميص":"Roast","فاتح":"Light","وسط":"Medium","غامق":"Dark","محوج":"Spiced","السكر":"Sugar","سادة":"No sugar","ع الريحة":"Hint of sugar","مظبوط":"Medium sweet","زيادة":"Extra sweet","مانو":"Mano","كراميل":"Caramel","الكوب":"Cup","كوب 4":"4 oz cup","كوب 8":"8 oz cup","بالحليب اللي تحبه":"With the milk you like","ايس لاتيه":"Iced latte","ايس كراميل":"Iced caramel","ايس سبانيش لاتيه":"Iced Spanish latte","ايس سبانيش بستاشيو":"Iced Spanish pistachio","ايس ماتشا":"Iced matcha","ايس موكا":"Iced mocha","ايس دابل شوت":"Iced double shot","ايس بينا سبانيش":"Iced Bienna Spanish","انرجي كوفي":"Energy coffee","فرابيه لاتيه":"Latte frappé","فرابيه كراميل":"Caramel frappé","فرابيه ماتشا":"Matcha frappé","فرابيه موكا":"Mocha frappé","فرابيه باستاشيو":"Pistachio frappé","فرابيه لوتس":"Lotus frappé","سويت بوتيتو فرابيه":"Sweet potato frappé","فرابيه بنانا اسبانيش":"Banana Spanish frappé","ميلك شيك فانيليا":"Vanilla milkshake","ميلك شيك شوكلت":"Chocolate milkshake","ميلك شيك فراولة":"Strawberry milkshake","ميلك شيك مانجو":"Mango milkshake","ميلك شيك كاراميل":"Caramel milkshake","ميلك شيك قهوة":"Coffee milkshake","ميلك شيك اوريو":"Oreo milkshake","ميلك شيك بندق":"Hazelnut milkshake","ميلك شيك اناناس":"Pineapple milkshake","ميلك شيك خوخ":"Peach milkshake","ميلك شيك بلوبيري":"Blueberry milkshake","ميلك شيك باشون فروت":"Passion fruit milkshake","ميلك شيك نوتيلا":"Nutella milkshake","ميلك شيك لوتس":"Lotus milkshake","ميلك شيك بستاشيو":"Pistachio milkshake","ميلك شيك كيت كات":"KitKat milkshake","سموزي فراولة":"Strawberry smoothie","سموزي مانجو":"Mango smoothie","سموزي كيوي":"Kiwi smoothie","سموزي خوخ":"Peach smoothie","سموزي اناناس":"Pineapple smoothie","سموزي بلوبيري":"Blueberry smoothie","سموزي باشون فروت":"Passion fruit smoothie","سموزي بلو ليمون":"Blue lemon smoothie","سموزي ليمون نعناع":"Lemon mint smoothie","سموزي بيناكولادا":"Piña colada smoothie","سموزي ريتشي":"Richie smoothie","موهيتو كلاسيك":"Classic mojito","موهيتو فراولة":"Strawberry mojito","موهيتو مانجو":"Mango mojito","موهيتو كيوي":"Kiwi mojito","موهيتو خوخ":"Peach mojito","موهيتو اناناس":"Pineapple mojito","موهيتو بلوبيري":"Blueberry mojito","موهيتو باشون فروت":"Passion fruit mojito","موهيتو ريد بول":"Red Bull mojito","بلوباشون الكتريك":"Blue Passion Electric","صن شاين":"Sunshine","ليمون سكواش":"Lemon squash","عصير مانجو":"Mango juice","عصير فراولة":"Strawberry juice","عصير جوافة":"Guava juice","عصير موز":"Banana juice","شاي":"Tea","شاي ايرلي جراي":"Earl Grey tea","شاي اخضر نعناع":"Green tea with mint","شاي فليفر":"Flavored tea","شاي لاتيه":"Tea latte","سحلب":"Sahlab","حمص شام":"Hummus el sham","ابل سيدر":"Apple cider","نيويورك":"New York","ساندوتش بالعيش اللي تختاره":"Sandwich on the bread you choose","العيش":"Bread","باجيت بني":"Brown baguette","باجيت كرافت":"Craft baguette","بيجل":"Bagel","توست ابيض":"White toast","توست بني":"Brown toast","راب":"Wrap","ساور دوف":"Sourdough","شياباتا":"Ciabatta","فوكاتشا":"Focaccia","الحشوة":"Filling","تركي عادي":"Turkey","سلامي":"Salami","مكس عادي":"Mix","بيبروني":"Pepperoni","بيف بيكون":"Beef bacon","تركي فص":"Smoked turkey","روزبيف":"Roast beef","مكس فص":"Mix deluxe","مكس اختياري":"Mix of your choice","بيضة اكسترا":"Extra egg","سالمون اكسترا":"Extra salmon","تكساس":"Texas","نيو مكسيكو":"New Mexico","باجيت ابيض":"White baguette","اليكس بيري":"Alex Berry","اتشيز":"Cheese","استريكي":"Streaky","سموكد سالمون":"Smoked salmon","لوف بني":"Brown loaf","تونة ساندوتش":"Tuna sandwich","كرواسون سادة":"Plain croissant","كرواسون مكس جبن":"Mixed cheese croissant","كرواسون تركي":"Turkey croissant","كرواسون سلامي":"Salami croissant","كرواسون مكس":"Mix croissant","كرواسون بيبروني":"Pepperoni croissant","كرواسون بيف بيكون":"Beef bacon croissant","كرواسون تركي فص":"Smoked turkey croissant","كرواسون روزبيف":"Roast beef croissant","كرواسون مكس فص":"Mix deluxe croissant","جرين سلاط":"Green salad","تونة سلاط":"Tuna salad","سيزار سلاط":"Caesar salad","باسطا تونة سلاط":"Tuna pasta salad","وافل":"Waffle","الطعم":"Flavor","اي تيلا":"E-tella","نوتيلا":"Nutella","لوتس":"Lotus","بستاشيو":"Pistachio","ميكس":"Mix","دونتس":"Donuts","كرواسون حلو":"Sweet croissant","اليكس بايتس":"Alex Bites","اليكس رول":"Alex Roll","مكس":"Mix","امستردام توست":"Amsterdam toast","تراميسو":"Tiramisu","ترافل شوكليت":"Chocolate truffle","ريد فيلفت":"Red velvet","تشيز كيك بلوبيري":"Blueberry cheesecake","كيك مانجو موس":"Mango mousse cake","اورنج كيك":"Orange cake","ماربل كيك":"Marble cake","فرينش كرواسون توست":"French croissant toast","مافين":"Muffin","شوكليت":"Chocolate","بلوبيري":"Blueberry","اورنج":"Orange","شوكليت بندق":"Chocolate hazelnut","تفاح وقرفة":"Apple cinnamon","كوكيز":"Cookies","فانيليا":"Vanilla","ريد بول":"Red Bull","في كولا":"V Cola","في كولا دايت":"V Cola Diet","مياه":"Water","بروتين بار":"Protein bar","بروتين بار ميلتي":"Protein bar Melty","ليجند بروتين بار":"Legend protein bar","عصير فيت او":"Fit-O juice"};
+const T={
+ pill:['فرعين في سوهاج','2 branches in Sohag'],
+ del:['🛵 دليفري','🛵 Delivery'],pick:['🏪 استلام من الفرع','🏪 Pickup'],pickS:['🏪 استلام','🏪 Pickup'],viewCart:['عرض السلة','View cart'],
+ search:['دوّر على لاتيه، كرواسون، موهيتو…','Search latte, croissant, mojito…'],all:['الكل','All'],from:['من','from'],
+ none:['مفيش نتايج — جرّب كلمة تانية.','No results — try another word.'],
+ note:['الأسعار حسب منيو فرع Alex الحالي وقد تتغير. الصور توضيحية.','Prices follow the current Alex menu and may change. Icons are illustrative.'],
+ extras:['إضافات','Add-ons'],opt:['اختياري','optional'],noteT:['ملاحظة','Note'],noteP:['مثلاً: سكر خفيف، من غير ثلج','e.g. less sugar, no ice'],
+ add:['أضف للسلة','Add to cart'],close:['إغلاق','Close'],less:['أقل','Less'],more:['أكتر','More'],added:['اتضاف للسلة ✓','Added to cart ✓'],
+ cart:['سلتك','Your cart'],items:['المنتجات','Items'],delivery:['التوصيل','Delivery'],byArea:['حسب المنطقة','By area'],total:['الإجمالي','Total'],
+ plusDel:[' + التوصيل',' + delivery'],keep:['+ كمّل','+ Add more'],confirm:['تأكيد الطلب','Checkout'],
+ details:['بيانات الطلب','Order details'],branch:['الفرع','Branch'],name:['الاسم','Name'],phone:['رقم الموبايل','Mobile number'],
+ area:['المنطقة','Area'],areaP:['مثلاً: الكوثر، شارع الجمهورية…','e.g. El Kawthar, El Gomhoreya St…'],addr:['العنوان بالتفصيل','Full address'],
+ addrP:['الشارع، رقم العمارة، الدور، علامة مميزة','Street, building, floor, landmark'],pickFrom:['📍 الاستلام من: ','📍 Pickup from: '],choose:['اختار الفرع فوق','Choose a branch above'],
+ notes:['ملاحظات للطلب','Order notes'],payT:['طريقة الدفع','Payment'],cash:['كاش عند الاستلام','Cash on delivery'],cashD:['ادفع للمندوب','Pay the courier'],cashP:['ادفع في الفرع','Pay at the branch'],
+ insta:['إنستاباي / تحويل بنكي','InstaPay / bank transfer'],instaD:['حوّل وابعت صورة التحويل على الواتساب','Transfer and send the receipt on WhatsApp'],
+ card:['فيزا أونلاين','Card online'],cardD:['ادفع بالكارت','Pay by card'],soon:['قريبًا','Coming soon'],
+ transfer:['حوّل','Transfer'],afterConf:[' + التوصيل بعد التأكيد',' + delivery after confirmation'],to:['على:','to:'],later:['هيتبعتلك على الواتساب بعد تأكيد الطلب','Sent to you on WhatsApp after confirmation'],
+ send:['ابعت الطلب على واتساب','Send order on WhatsApp'],eBranch:['اختار الفرع اللي هتطلب منه.','Choose the branch you are ordering from.'],eName:['اكتب اسمك.','Enter your name.'],
+ ePhone:['رقم الموبايل مش مظبوط.','Mobile number is not valid.'],eAddr:['اكتب المنطقة والعنوان بالتفصيل.','Enter your area and full address.'],
+ ready:['طلبك جاهز ✓','Your order is ready ✓'],readyP:['دوس الزرار عشان يفتح واتساب برسالة الطلب، وابعتها لـ','Tap the button to open WhatsApp with your order, then send it to '],
+ readyP2:['. الطلب بيتأكد لما الفرع يرد عليك.','. The order is confirmed when the branch replies.'],openWa:['فتح واتساب وإرسال الطلب','Open WhatsApp & send'],
+ noWa:['لو واتساب ما فتحش، انسخ الرسالة وابعتها لـ','If WhatsApp did not open, copy the message and send it to '],on:[' على ',' on '],
+ copy:['نسخ الرسالة','Copy message'],newO:['طلب جديد (فضّي السلة)','New order (clear cart)'],copied:['اتنسخت ✓','Copied ✓'],copyErr:['حدد النص وانسخه يدوي','Select the text and copy it'],
+ benef:['اسم المستفيد','Beneficiary'],bankN:['البنك','Bank'],accN:['رقم الحساب','Account no.'],copyS:['نسخ','Copy'],
+ steps:['<li>افتح إنستاباي ← تحويل ← <b>رقم حساب / IBAN</b></li><li>الصق الـ IBAN واكتب المبلغ وحوّل</li><li>ابعت صورة التحويل على الواتساب مع الطلب</li>','<li>Open InstaPay → Transfer → <b>Bank account / IBAN</b></li><li>Paste the IBAN, enter the amount and send</li><li>Send the transfer screenshot on WhatsApp with your order</li>'],
+ orders:['طلباتي','My orders'],cartS:['السلة','Cart'],empty:['السلة فاضية — ضيف أصناف من المنيو.','Your cart is empty — add items from the menu.'],
+ browse:['تصفّح المنيو','Browse menu'],remove:['شيل','Remove'],edit:['تعديل','Edit'],clearC:['فضّي السلة','Clear cart'],
+ sure:['متأكد؟ هتتشال كل الأصناف.','Sure? All items will be removed.'],yes:['أيوه فضّيها','Yes, clear'],no:['لأ','No'],
+ noOrders:['لسه ما طلبتش حاجة من الموبايل ده.','No orders from this phone yet.'],cancelO:['إلغاء الطلب','Cancel order'],again:['اطلب تاني','Order again'],
+ st_sent:['اتبعت للفرع','Sent to branch'],st_cancel:['اتطلب الإلغاء','Cancellation requested'],cancelNote:['الإلغاء بيتبعت للفرع على الواتساب، وبيتأكد لما الفرع يرد.','Cancellation is sent to the branch on WhatsApp and confirmed when they reply.'],
+ cancelSure:['تلغي الطلب ده؟','Cancel this order?'],cancelGo:['أيوه، ابعت الإلغاء','Yes, send cancellation'],againDone:['الأصناف اتضافت للسلة ✓','Items added to cart ✓'],
+ msgNote:['الرسالة بتتبعت للفرع بالعربي.','The message is sent to the branch in Arabic.']
+};
+let lang='ar';try{lang=localStorage.getItem('alex_lang')==='en'?'en':'ar'}catch(e){}
+const L=()=>lang==='en'?1:0;
+const t=k=>T[k][L()];
+const tr=s=>lang==='en'?(EN[s]||s):s;
+const bn=b=>lang==='en'?b.name_en:b.name, ba=b=>lang==='en'?b.address_en:b.address;
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='en'?'ltr':'rtl';
+ document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=t(e.dataset.i));
+ $('#q').placeholder=t('search');$('#lang').textContent=lang==='en'?'عربي':'EN';
+ document.title=lang==='en'?'Alex | Order online':'Alex | اطلب أونلاين';
+ try{localStorage.setItem('alex_lang',lang)}catch(e){}
+}
+
+/* ====== state ====== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>n.toLocaleString(lang==='en'?'en-US':'ar-EG');
+const fmt=n=>lang==='en'?num(n)+' EGP':num(n)+' ج';
+let cart=[],mode='delivery',curCat=-1,form={name:'',phone:'',area:'',addr:'',notes:'',pay:'cash',branch:''};
+const BR=()=>CFG.branches.find(b=>b.id===form.branch);
+try{const s=JSON.parse(localStorage.getItem('alex_cart')||'null');if(s){cart=s.cart||[];form={...form,...(s.form||{})};mode=s.mode||mode}}catch(e){}
+const save=()=>{try{localStorage.setItem('alex_cart',JSON.stringify({cart,form,mode}))}catch(e){}};
+
+/* ====== render menu ====== */
+function renderCats(){
+ $('#cats').innerHTML=[`<button data-c="-1" aria-current="${curCat<0}">${t('all')}</button>`].concat(M.map((c,i)=>`<button data-c="${i}" aria-current="${curCat===i}">${c[1]} ${esc(tr(c[0]))}</button>`)).join('');
+}
+function card(p){const [lo,hi]=p.from;
+ return `<button class="item" data-p="${p.id}"><span class="ic" style="background:${p.col}">${p.ic}</span><span class="t"><span class="n">${esc(tr(p.n))}</span>${p.d?`<span class="d"><br>${esc(tr(p.d))}</span>`:''}<div class="pr">${lo===hi?fmt(lo):t('from')+' '+fmt(lo)}</div></span><span class="add" aria-hidden="true">+</span></button>`}
+function renderMenu(){
+ const q=$('#q').value.trim().toLowerCase();
+ const list=P.filter(p=>(!q||[p.n,M[p.cat][0],p.d,tr(p.n),tr(M[p.cat][0])].join(' ').toLowerCase().includes(q)));
+ let h='';
+ M.forEach((c,i)=>{ if(curCat>=0&&curCat!==i) return; const its=list.filter(p=>p.cat===i); if(!its.length) return;
+  h+=`<section class="sec" id="c${i}"><h2>${c[1]} ${esc(tr(c[0]))}</h2><div class="grid">${its.map(card).join('')}</div></section>`});
+ $('#menu').innerHTML=(h||`<p class="empty">${t('none')}</p>`)+`<p class="note">${t('note')}</p>`;
+}
+function renderBar(){const n=cart.reduce((a,l)=>a+l.q,0),tt=cart.reduce((a,l)=>a+l.q*l.u,0);
+ $('#cartbar').hidden=!n; $('#cCount').textContent=num(n); $('#hCount').hidden=!n; $('#hCount').textContent=num(n); $('#cTotal').textContent=fmt(tt);}
+function setMode(m){mode=m;$('#mDel').setAttribute('aria-pressed',m==='delivery');$('#mPick').setAttribute('aria-pressed',m==='pickup');save()}
+
+/* ====== sheets ====== */
+const sheet=$('#sheet'),pn=$('#pn');let view=null;
+function open(html){pn.innerHTML='<div class="grab"></div>'+html;sheet.classList.add('on');document.body.style.overflow='hidden';pn.scrollTop=0}
+function close(){sheet.classList.remove('on');document.body.style.overflow='';view=null}
+const X=()=>`<button class="x" data-close aria-label="${t('close')}">✕</button>`;
+
+let cur=null;
+function openItem(p){cur={p,sel:p.groups.map(g=>g.o[0][0]),ex:[],q:1,note:''};drawItem()}
+function drawItem(){view='item';const {p,sel,ex,q}=cur;
+ const unit=price(p,sel)+ex.reduce((a,e)=>a+(p.extras.find(x=>x[0]===e)||[0,0])[1],0);
+ const grp=p.groups.map((g,gi)=>{ if(g.hideIf&&sel[g.hideIf[0]]===g.hideIf[1]) return '';
+  return `<div class="grp"><h4>${esc(tr(g.t))}</h4><div class="chips">${g.o.map(([o,v])=>{
+   let tag=''; if(!p.price&&v) tag=`<i>${fmt(v)}</i>`;
+   if(p.price&&g.t==='الحليب'&&MILK_P.includes(o)){const a=p.price(sel.map((s,i)=>i===gi?MILK_R[0]:s)),b=p.price(sel.map((s,i)=>i===gi?o:s));if(b>a)tag=`<i>+${fmt(b-a)}</i>`}
+   if(p.price&&g.t!=='الحليب'){const v2=p.price(sel.map((s,i)=>i===gi?o:s));tag=`<i>${fmt(v2)}</i>`}
+   return `<button class="chip" data-g="${gi}" data-o="${esc(o)}" aria-pressed="${sel[gi]===o}">${esc(tr(o))}${tag}</button>`}).join('')}</div></div>`}).join('');
+ const exh=p.extras?`<div class="grp"><h4>${t('extras')} <small>${t('opt')}</small></h4><div class="chips">${p.extras.map(([e,v])=>`<button class="chip" data-e="${esc(e)}" aria-pressed="${ex.includes(e)}">${esc(tr(e))}<i>+${fmt(v)}</i></button>`).join('')}</div></div>`:'';
+ open(`<div class="ph"><span class="ic" style="background:${p.col}">${p.ic}</span><h3>${esc(tr(p.n))}</h3>${X()}</div>
+  ${p.d?`<p style="color:var(--mute);margin:8px 0 0">${esc(tr(p.d))}</p>`:''}${grp}${exh}
+  <div class="grp"><h4>${t('noteT')} <small>${t('opt')}</small></h4><input class="f" id="inote" placeholder="${t('noteP')}" value="${esc(cur.note)}"></div>
+  <div class="foot"><div class="qty"><button data-q="-1" aria-label="${t('less')}">−</button><span>${num(q)}</span><button data-q="1" aria-label="${t('more')}">+</button></div>
+  <button class="big" id="addBtn">${t('add')} · ${fmt(unit*q)}</button></div>`);
+ cur.unit=unit;
+}
+function addCur(){const {p,sel,ex,q}=cur; const note=($('#inote')||{}).value||'';
+ const opts=p.groups.map((g,i)=>g.hideIf&&sel[g.hideIf[0]]===g.hideIf[1]?null:sel[i]).filter(Boolean);
+ const key=p.id+'|'+opts.join('|')+'|'+ex.join('|')+'|'+note;
+ const f=cart.find(l=>l.k===key); if(f) f.q+=q; else cart.push({k:key,n:p.n,o:opts,e:ex,note,u:cur.unit,q});
+ save();renderBar();close();toast(t('added'));
+}
+
+const lineTxt=(l,ar)=>[...l.o.map(o=>ar?o:tr(o)),...l.e.map(e=>'+ '+(ar?e:tr(e)))].join(' · ');
+function totals(){const sub=cart.reduce((a,l)=>a+l.q*l.u,0);const fee=mode==='delivery'&&typeof CFG.deliveryFee==='number'?CFG.deliveryFee:0;return {sub,fee,tot:sub+fee}}
+const feeOpen=()=>mode==='delivery'&&typeof CFG.deliveryFee!=='number';
+let confirmClear=false;
+function openCart(){ view='cart';
+ if(!cart.length){open(`<div class="ph"><h3>${t('cart')}</h3>${X()}</div><p class="empty">🛒<br>${t('empty')}</p><button class="big" data-more style="width:100%">${t('browse')}</button>`);return}
+ const s=totals();
+ open(`<div class="ph"><h3>${t('cart')} <small style="color:var(--mute);font-size:15px">(${num(cart.reduce((a,l)=>a+l.q,0))})</small></h3>${X()}</div>
+  ${cart.map((l,i)=>`<div class="line"><div class="t"><div class="n">${esc(tr(l.n))}</div><div class="o">${esc(lineTxt(l))}${l.note?' — '+esc(l.note):''}</div><div class="pr" style="color:var(--cara);font-weight:800">${fmt(l.u*l.q)} <small style="color:var(--mute);font-weight:400">(${fmt(l.u)} × ${num(l.q)})</small></div>
+   <div class="la"><button data-rm="${i}">🗑 ${t('remove')}</button></div></div>
+   <div class="qty"><button data-lq="${i}" data-d="-1" aria-label="${t('less')}">−</button><span>${num(l.q)}</span><button data-lq="${i}" data-d="1" aria-label="${t('more')}">+</button></div></div>`).join('')}
+  <div class="sum"><div><span>${t('items')}</span><span>${fmt(s.sub)}</span></div>
+  ${mode==='delivery'?`<div><span>${t('delivery')}</span><span>${feeOpen()?t('byArea'):fmt(CFG.deliveryFee)}</span></div>`:''}
+  <div class="tot"><span>${t('total')}</span><span>${fmt(s.tot)}${feeOpen()?t('plusDel'):''}</span></div></div>
+  ${confirmClear?`<div class="box"><b>${t('sure')}</b><div style="display:flex;gap:8px;margin-top:8px"><button class="btn2" id="clearYes" style="background:var(--acc);color:#fff;border-color:var(--acc)">${t('yes')}</button><button class="btn2" id="clearNo">${t('no')}</button></div></div>`
+   :`<button class="lnk" id="clearAsk">🗑 ${t('clearC')}</button>`}
+  <div class="foot"><button class="btn2" data-more style="flex:0 0 auto;width:auto;padding-inline:16px">${t('keep')}</button><button class="big" id="toCheckout">${t('confirm')}</button></div>`);
+}
+/* ====== طلباتي ====== */
+let orders=[];try{orders=JSON.parse(localStorage.getItem('alex_orders')||'[]')}catch(e){}
+const saveO=()=>{try{localStorage.setItem('alex_orders',JSON.stringify(orders.slice(0,30)))}catch(e){}};
+let askCancel=null;
+function openOrders(){view='orders';
+ const br=id=>CFG.branches.find(b=>b.id===id)||CFG.branches[0];
+ open(`<div class="ph"><h3>${t('orders')}</h3>${X()}</div>
+  ${orders.length?orders.map((o,i)=>{const b=br(o.br);const d=new Date(o.ts);
+   return `<div class="ord"><div class="oh"><b>#${esc(o.no)}</b><span class="tg ${o.st}">${t('st_'+o.st)}</span></div>
+    <div class="o">${esc(bn(b))} · ${d.toLocaleString(lang==='en'?'en-GB':'ar-EG',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</div>
+    <ul>${o.items.map(l=>`<li>${num(l.q)} × ${esc(tr(l.n))}${l.o.length||l.e.length?' <small>('+esc(lineTxt(l))+')</small>':''}</li>`).join('')}</ul>
+    <div class="oh"><b>${t('total')}: ${fmt(o.tot)}</b></div>
+    ${askCancel===i?`<div class="box"><b>${t('cancelSure')}</b><p style="margin:4px 0;font-size:13px">${t('cancelNote')}</p><div style="display:flex;gap:8px"><a class="big" style="flex:1" id="cancelGo" data-ci="${i}" href="${'https://wa.me/'+b.whatsapp+'?text='+encodeURIComponent('❌ *إلغاء طلب* رقم '+o.no+'\nالاسم: '+o.name+'\nالموبايل: '+o.phone+'\nلو سمحت الغوا الطلب ده.')}" target="_blank" rel="noopener">${t('cancelGo')}</a><button class="btn2" style="width:auto" id="cancelNo">${t('no')}</button></div></div>`:''}
+    <div class="oa">${o.st==='sent'&&askCancel!==i?`<button class="btn2" data-ask="${i}">✕ ${t('cancelO')}</button>`:''}<button class="btn2" data-again="${i}">↻ ${t('again')}</button></div></div>`}).join('')
+  :`<p class="empty">🧾<br>${t('noOrders')}</p><button class="big" data-more style="width:100%">${t('browse')}</button>`}`);
+}
+let lastErr='';
+function openCheckout(err){view='checkout';lastErr=err||'';
+ const s=totals(),b=BR();
+ open(`<div class="ph"><h3>${t('details')}</h3>${X()}</div>
+  <div class="mode" role="group" style="background:var(--card);margin-top:12px;max-width:none"><button data-m="delivery" aria-pressed="${mode==='delivery'}" style="color:inherit">${t('del')}</button><button data-m="pickup" aria-pressed="${mode==='pickup'}" style="color:inherit">${t('pickS')}</button></div>
+  <h4 style="margin:16px 0 8px">${t('branch')}</h4>
+  <div class="pay">${CFG.branches.map(x=>`<button data-br="${x.id}" aria-pressed="${form.branch===x.id}"><span style="font-size:24px">🏪</span><span><b>${esc(bn(x))}</b><small dir="ltr">+${esc(x.whatsapp)}</small></span></button>`).join('')}</div>
+  <label class="l" for="fn">${t('name')}</label><input class="f" id="fn" autocomplete="name" value="${esc(form.name)}">
+  <label class="l" for="fp">${t('phone')}</label><input class="f" id="fp" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01xxxxxxxxx" value="${esc(form.phone)}">
+  ${mode==='delivery'?`<label class="l" for="fa">${t('area')}</label><input class="f" id="fa" placeholder="${t('areaP')}" value="${esc(form.area)}">
+  <label class="l" for="fd">${t('addr')}</label><textarea class="f" id="fd" rows="2" placeholder="${t('addrP')}">${esc(form.addr)}</textarea>`:`<div class="box">${t('pickFrom')}${b?esc(bn(b))+(ba(b)?' — '+esc(ba(b)):''):t('choose')}</div>`}
+  <label class="l" for="fo">${t('notes')}</label><input class="f" id="fo" value="${esc(form.notes)}">
+  <h4 style="margin:18px 0 8px">${t('payT')}</h4>
+  <div class="pay">
+   <button data-pay="cash" aria-pressed="${form.pay==='cash'}"><span style="font-size:24px">💵</span><span><b>${t('cash')}</b><small>${mode==='delivery'?t('cashD'):t('cashP')}</small></span></button>
+   <button data-pay="instapay" aria-pressed="${form.pay==='instapay'}"><span style="font-size:24px">📲</span><span><b>${t('insta')}</b><small>${t('instaD')}</small></span></button>
+   <button data-pay="card" aria-pressed="${form.pay==='card'}" ${CFG.visaReady?'':'disabled'}><span style="font-size:24px">💳</span><span><b>${t('card')}</b><small>${CFG.visaReady?t('cardD'):t('soon')}</small></span></button>
+  </div>
+  ${form.pay==='instapay'?`<div class="box"><div>${t('transfer')} <b>${fmt(s.tot)}</b>${feeOpen()?t('afterConf'):''} ${t('to')}</div>
+   <div class="bk"><span>${t('benef')}</span><b dir="ltr">${CFG.bank.name}</b></div>
+   <div class="bk"><span>${t('bankN')}</span><b>${lang==='en'?CFG.bank.bank_en:CFG.bank.bank_ar}</b></div>
+   <div class="bk"><span>IBAN</span><b dir="ltr">${CFG.bank.iban}</b><button class="cp" data-cp="${CFG.bank.iban}">${t('copyS')}</button></div>
+   <div class="bk"><span>${t('accN')}</span><b dir="ltr">${CFG.bank.account}</b><button class="cp" data-cp="${CFG.bank.account}">${t('copyS')}</button></div>
+   <ol class="st">${t('steps')}</ol></div>`:''}
+  ${err?`<p class="err">${esc(err)}</p>`:''}
+  <div class="sum"><div class="tot"><span>${t('total')}</span><span>${fmt(s.tot)}</span></div></div>
+  <div class="foot"><button class="big" id="send">${t('send')}</button></div>`);
+}
+function readForm(){const v=id=>{const e=document.getElementById(id);return e?e.value.trim():undefined};
+ for(const [k,id] of [['name','fn'],['phone','fp'],['area','fa'],['addr','fd'],['notes','fo']]){const x=v(id);if(x!==undefined)form[k]=x} save()}
+function buildMsg(no){const s=totals();  // always Arabic for the branch staff
+ const Lm=[`*طلب جديد — ${BR().name}*`,`رقم الطلب: ${no}`,'',...cart.map(l=>`• ${l.q} × ${l.n}${l.o.length||l.e.length?' ('+lineTxt(l,1)+')':''}${l.note?' — '+l.note:''} = ${l.u*l.q} ج`),'',
+  `المنتجات: ${s.sub} ج`, mode==='delivery'?`التوصيل: ${typeof CFG.deliveryFee==='number'?CFG.deliveryFee+' ج':'حسب المنطقة'}`:'',`*الإجمالي: ${s.tot} ج*`,'',
+  `النوع: ${mode==='delivery'?'دليفري 🛵':'استلام من الفرع 🏪'}`,`الاسم: ${form.name}`,`الموبايل: ${form.phone}`,
+  mode==='delivery'?`المنطقة: ${form.area}`:'',mode==='delivery'?`العنوان: ${form.addr}`:'',form.notes?`ملاحظات: ${form.notes}`:'',
+  `الدفع: ${{cash:'كاش عند الاستلام',instapay:'إنستاباي (تحويل على حساب الشركة) — هبعت صورة التحويل',card:'فيزا'}[form.pay]}`, lang==='en'?'(العميل طلب بالإنجليزي)':''];
+ return Lm.filter(x=>x!=='').join('\n')}
+let lastMsg='',lastNo='';
+function send(){readForm();
+ if(!BR()) return openCheckout(t('eBranch'));
+ if(form.name.length<2) return openCheckout(t('eName'));
+ if(!/^(\+?20)?0?1[0125]\d{8}$/.test(form.phone.replace(/\s/g,''))) return openCheckout(t('ePhone'));
+ if(mode==='delivery'&&(!form.area||form.addr.length<5)) return openCheckout(t('eAddr'));
+ lastNo='A'+Date.now().toString().slice(-6); lastMsg=buildMsg(lastNo);
+ orders.unshift({no:lastNo,ts:Date.now(),br:form.branch,items:JSON.parse(JSON.stringify(cart)),tot:totals().tot,st:'sent',name:form.name,phone:form.phone});saveO();askCancel=null;
+ drawDone();
+}
+function drawDone(){view='done';const b=BR();const url='https://wa.me/'+b.whatsapp+'?text='+encodeURIComponent(lastMsg);
+ open(`<div class="ph"><h3>${t('ready')}</h3>${X()}</div>
+  <p>${t('readyP')}<b>${esc(bn(b))}</b>${t('readyP2')}</p>
+  <a class="big" href="${url}" target="_blank" rel="noopener">${t('openWa')}</a>
+  <p style="font-size:13px;color:var(--mute);margin:12px 0 6px">${t('noWa')}${esc(bn(b))}${t('on')}<b dir="ltr">+${b.whatsapp}</b>${lang==='en'?' · '+t('msgNote'):''}</p>
+  <pre class="msg" id="msg" dir="rtl">${esc(lastMsg)}</pre>
+  <button class="btn2" id="copy">${t('copy')}</button>
+  <button class="btn2" id="clear" style="margin-top:8px">${t('newO')}</button>`);
+}
+let tt;function toast(s){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:#2B1A12;color:#F4E9DD;padding:10px 18px;border-radius:99px;z-index:60;font-weight:700';document.body.appendChild(e)}e.textContent=s;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,1600)}
+
+function switchLang(){
+ if(view==='item') cur.note=($('#inote')||{}).value||''; if(view==='checkout') readForm();
+ lang=lang==='en'?'ar':'en'; applyLang(); renderCats(); renderMenu(); renderBar();
+ if(view==='item') drawItem(); else if(view==='cart') openCart(); else if(view==='checkout') openCheckout(); else if(view==='done') drawDone(); else if(view==='orders') openOrders();
+}
+
+/* ====== events ====== */
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-close]');if(!b)return;const d=b.dataset;
+ if(d.close!==undefined) return close();
+ if(b.id==='lang') return switchLang();
+ if(d.c!==undefined){curCat=+d.c;renderCats();renderMenu();window.scrollTo({top:$('.bar').offsetTop,behavior:'smooth'});return}
+ if(d.p) return openItem(P.find(p=>p.id===d.p));
+ if(d.g!==undefined){cur.note=($('#inote')||{}).value||'';cur.sel[+d.g]=d.o;return drawItem()}
+ if(d.e!==undefined){cur.note=($('#inote')||{}).value||'';const i=cur.ex.indexOf(d.e);i<0?cur.ex.push(d.e):cur.ex.splice(i,1);return drawItem()}
+ if(d.q){cur.note=($('#inote')||{}).value||'';cur.q=Math.max(1,cur.q+ +d.q);return drawItem()}
+ if(b.id==='addBtn') return addCur();
+ if(b.id==='openCart'||b.id==='hCart'){confirmClear=false;return openCart()}
+ if(b.id==='myOrders'){askCancel=null;return openOrders()}
+ if(d.rm!==undefined){cart.splice(+d.rm,1);save();renderBar();return openCart()}
+ if(b.id==='clearAsk'){confirmClear=true;return openCart()}
+ if(b.id==='clearNo'){confirmClear=false;return openCart()}
+ if(b.id==='clearYes'){cart=[];confirmClear=false;save();renderBar();return openCart()}
+ if(d.ask!==undefined){askCancel=+d.ask;return openOrders()}
+ if(b.id==='cancelNo'){askCancel=null;return openOrders()}
+ if(d.again!==undefined){for(const l of orders[+d.again].items){const f=cart.find(x=>x.k===l.k);f?f.q+=l.q:cart.push({...l})}save();renderBar();toast(t('againDone'));return openCart()}
+ if(d.lq!==undefined){const l=cart[+d.lq];l.q+= +d.d;if(l.q<1)cart.splice(+d.lq,1);save();renderBar();return openCart()}
+ if(d.more!==undefined) return close();
+ if(b.id==='toCheckout') return openCheckout();
+ if(d.m){readForm();setMode(d.m);renderBar();return openCheckout()}
+ if(d.pay){readForm();form.pay=d.pay;save();return openCheckout()}
+ if(d.br){readForm();form.branch=d.br;save();return openCheckout()}
+ if(b.id==='send') return send();
+ if(d.cp){navigator.clipboard.writeText(d.cp).then(()=>toast(t('copied')),()=>toast(t('copyErr')));return}
+ if(b.id==='copy'){navigator.clipboard.writeText($('#msg').textContent).then(()=>toast(t('copied')),()=>toast(t('copyErr')));return}
+ if(b.id==='clear'){cart=[];save();renderBar();close();return}
+ if(b.id==='mDel') return setMode('delivery');
+ if(b.id==='mPick') return setMode('pickup');
+});
+document.addEventListener('click',e=>{const a=e.target.closest('#cancelGo');if(!a)return;const o=orders[+a.dataset.ci];o.st='cancel';saveO();askCancel=null;setTimeout(openOrders,300)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#q').addEventListener('input',()=>{curCat=-1;renderCats();renderMenu()});
+
+/* install as app: manifest */
+try{const ico='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#2B1A12"/><text x="256" y="320" font-family="Arial Black,Arial" font-weight="900" font-size="150" text-anchor="middle" fill="#C8894E">ALEX</text></svg>');
+ const man={name:'Alex — اطلب أونلاين',short_name:'Alex',start_url:location.href,display:'standalone',background_color:'#2B1A12',theme_color:'#2B1A12',dir:'rtl',lang:'ar',icons:[{src:ico,sizes:'512x512',type:'image/svg+xml',purpose:'any'}]};
+ const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(man));document.head.appendChild(l);
+ const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ico;document.head.appendChild(a);}catch(e){}
+
+if(typeof CFG_SEASON==='undefined'||CFG_SEASON!=='christmas')document.querySelectorAll('.mark .hxm,.mark .hhat').forEach(e=>e.remove());
+applyLang();setMode(mode);renderCats();renderMenu();renderBar();
+}
+</script>
+</body>
+</html>
