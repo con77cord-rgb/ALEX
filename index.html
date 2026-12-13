@@ -75,9 +75,19 @@ button{cursor:pointer;border:0;background:none}
 @keyframes grow{to{width:min(220px,60vw)}}
 @keyframes fade{to{opacity:.95}}
 @keyframes glow{from{opacity:0;transform:scale(.6)}}
-#splash .tap{margin-top:22px;font:700 15px/1 Cairo,system-ui,sans-serif;color:#F4E9DD;background:rgba(200,137,78,.18);border:1px solid rgba(200,137,78,.5);padding:10px 18px;border-radius:999px;opacity:0;animation:fade .6s 3.3s forwards,tapPulse 1.6s 3.9s ease-in-out infinite}
+#splash .tap{position:relative;margin-top:24px;display:flex;align-items:center;gap:12px;padding:10px 22px 10px 16px;border-radius:999px;background:linear-gradient(180deg,rgba(226,178,74,.22),rgba(200,137,78,.12));border:1.5px solid rgba(226,178,74,.75);box-shadow:0 0 24px rgba(226,178,74,.25);opacity:0;animation:fade .6s 3.3s forwards}
+#splash .tap::before,#splash .tap::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid rgba(226,178,74,.6);animation:ripple 2s 3.9s ease-out infinite;opacity:0}
+#splash .tap::after{animation-delay:4.9s}
+#splash .yr{font:800 34px/1 'Playfair Display',Georgia,serif;color:#E2B24A;letter-spacing:.06em;display:flex;text-shadow:0 0 14px rgba(226,178,74,.45)}
+#splash .dg{display:inline-block;height:1em;overflow:hidden;perspective:200px}
+#splash .dg span{display:flex;flex-direction:column;animation:yrflip 3.2s 3.6s cubic-bezier(.6,0,.2,1) infinite}
+#splash .dg b{display:block;height:1em;font-weight:inherit}
+#splash .dg b+b{color:#F4E9DD}
+#splash .fg{font-size:26px;line-height:1;display:inline-block;transform-origin:50% 100%;animation:tapme 1.2s 3.9s ease-in-out infinite}
+@keyframes yrflip{0%,30%{transform:translateY(0)}42%,88%{transform:translateY(-1em)}100%{transform:translateY(0)}}
+@keyframes ripple{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.8)}}
+@keyframes tapme{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(5px) scale(.88)}55%{transform:translateY(5px) scale(.88)}}
 #splash .mute{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#F4E9DD;font-size:18px;display:grid;place-items:center;cursor:pointer}
-@keyframes tapPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,400&display=swap" rel="stylesheet">
 <div id="splash" role="button" aria-label="Alex — Great Taste, Great Memories">
@@ -105,7 +115,7 @@ button{cursor:pointer;border:0;background:none}
   <div class="spl"></div>
   <div class="spt" dir="ltr">Great Taste, <span>Great Memories</span></div>
   <div class="xmt" dir="ltr">Merry Christmas <em>with</em> ALEX</div>
-  <div class="tap" dir="rtl">🔔 اضغط للدخول · Tap to enter</div>
+  <div class="tap" dir="ltr" aria-label="اضغط للدخول / Tap to enter"><span class="yr">202<span class="dg"><span><b>6</b><b>7</b></span></span></span><span class="fg" aria-hidden="true">👆</span></div>
   <div class="snow" aria-hidden="true"></div>
  </div>
  <button class="mute" type="button" aria-label="الصوت / Sound">🔊</button>
