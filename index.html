@@ -75,6 +75,9 @@ button{cursor:pointer;border:0;background:none}
 @keyframes grow{to{width:min(220px,60vw)}}
 @keyframes fade{to{opacity:.95}}
 @keyframes glow{from{opacity:0;transform:scale(.6)}}
+#splash .tap{margin-top:22px;font:700 15px/1 Cairo,system-ui,sans-serif;color:#F4E9DD;background:rgba(200,137,78,.18);border:1px solid rgba(200,137,78,.5);padding:10px 18px;border-radius:999px;opacity:0;animation:fade .6s 3.3s forwards,tapPulse 1.6s 3.9s ease-in-out infinite}
+#splash .mute{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-end:14px;z-index:2;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#F4E9DD;font-size:18px;display:grid;place-items:center;cursor:pointer}
+@keyframes tapPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,400&display=swap" rel="stylesheet">
 <div id="splash" role="button" aria-label="Alex — Great Taste, Great Memories">
@@ -102,15 +105,31 @@ button{cursor:pointer;border:0;background:none}
   <div class="spl"></div>
   <div class="spt" dir="ltr">Great Taste, <span>Great Memories</span></div>
   <div class="xmt" dir="ltr">Merry Christmas <em>with</em> ALEX</div>
+  <div class="tap" dir="rtl">🔔 اضغط للدخول · Tap to enter</div>
   <div class="snow" aria-hidden="true"></div>
  </div>
+ <button class="mute" type="button" aria-label="الصوت / Sound">🔊</button>
 </div>
 <script>const CFG_SEASON='christmas'; // غيّرها لـ '' بعد الموسم
 {const sp=document.getElementById('splash');let done=false;document.body.style.overflow='hidden';
 const go=()=>{if(done)return;done=true;sp.classList.add('out');document.body.style.overflow='';setTimeout(()=>sp.remove(),1000)};
 const sn=sp.querySelector('.snow');if(CFG_SEASON==='christmas'){for(let i=0;i<46;i++){const f=document.createElement('i');const z=2+Math.random()*4;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.35+Math.random()*.55};--x:${(Math.random()*60-30)}px;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*6}s`;sn.appendChild(f)}}
 else{sp.querySelectorAll('.xm,.hat,.xmt').forEach(e=>e.remove())}
-sp.addEventListener('click',go);setTimeout(go,matchMedia('(prefers-reduced-motion:reduce)').matches?1200:CFG_SEASON==='christmas'?4900:3900);}</script>
+const mb=sp.querySelector('.mute');let muted=false;try{muted=localStorage.getItem('alexMute')==='1'}catch(e){}
+const setM=()=>{mb.textContent=muted?'🔇':'🔊'};setM();
+mb.addEventListener('click',e=>{e.stopPropagation();muted=!muted;setM();try{localStorage.setItem('alexMute',muted?'1':'0')}catch(e){}});
+function jingle(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const ac=new A();ac.resume&&ac.resume();
+ const out=ac.createGain();out.gain.value=.22;out.connect(ac.destination);
+ const nb=ac.createBuffer(1,ac.sampleRate*.25,ac.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*Math.pow(1-i/nd.length,3);
+ const bell=(f,t,d)=>{[[1,1],[2,.35],[3,.18],[4.2,.08]].forEach(([m,v])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+d*(1.4/m+.3));o.connect(g).connect(out);o.start(t);o.stop(t+d*1.8+.1)})};
+ const sleigh=t=>{const n=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain();n.buffer=nb;h.type='highpass';h.frequency.value=6000;g.gain.value=.5;n.connect(h).connect(g).connect(out);n.start(t)};
+ const N={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99,c:1046.5};
+ const song='E1E1E2E1E1E2E1G1C1.5D.5E4F1F1F1.5F.5F1E1E1E.5E.5E1D1D1E1D2G2';
+ const b=.24;let t=ac.currentTime+.05,k=0;for(const m of song.matchAll(/([A-Gc])([\d.]+)/g)){const d=+m[2]*b;bell(N[m[1]],t,Math.max(d,.35));if(k%2===0)sleigh(t);t+=d;k++}
+ bell(N.c,t,1.2);sleigh(t);setTimeout(()=>ac.close&&ac.close(),(t-ac.currentTime+2)*1000)}catch(e){}}
+sp.addEventListener('click',()=>{if(CFG_SEASON==='christmas'&&!muted&&!done)jingle();go()});
+if(CFG_SEASON!=='christmas'){sp.querySelector('.tap').remove();mb.remove()}
+setTimeout(go,matchMedia('(prefers-reduced-motion:reduce)').matches?1200:CFG_SEASON==='christmas'?15000:3900);}</script>
 
 <style>
 .hero{background:var(--brown);color:#F4E9DD;padding:calc(14px + env(safe-area-inset-top)) 0 0;position:relative;overflow:hidden}
