@@ -656,6 +656,7 @@ function send(){readForm();
  if(mode==='delivery'&&(!form.area||form.addr.length<5)) return openCheckout(t('eAddr'));
  lastNo='A'+Date.now().toString().slice(-6); lastMsg=buildMsg(lastNo);
  orders.unshift({no:lastNo,ts:Date.now(),br:form.branch,items:JSON.parse(JSON.stringify(cart)),tot:totals().tot,st:'sent',name:form.name,phone:form.phone});saveO();askCancel=null;
+ cart=[];confirmClear=false;save();renderBar(); // السلة تفضى بعد إرسال الطلب، والطلب يفضل في "طلباتي"
  drawDone();
 }
 function drawDone(){view='done';const b=BR();const url='https://wa.me/'+b.whatsapp+'?text='+encodeURIComponent(lastMsg);
