@@ -406,7 +406,7 @@ const M=[ // كامل/خالي/كريمر = r ، نباتي (جوز هند/خ ل
   ['اليكس بيري','',{'النوع':[['اتشيز',110],['استريكي',125]],'العيش':[['توست بني',0],['ساور دوف',0]]}],
   ['سموكد سالمون','',{'العيش':[['باجيت كرافت',220],['لوف بني',220]]}],
   ['تونة ساندوتش','',{'العيش':[['باجيت بني',140],['باجيت كرافت',140]]}],
-  ['كرواسون سادة','',70],['كرواسون مكس جبن','',90],['كرواسون تركي','',105],['كرواسون سلامي','',105],['كرواسون مكس','',105],['كرواسون بيبروني','',120],['كرواسون بيف بيكون','',120],['كرواسون تركي فص','',140],['كرواسون روزبيف','',140],['كرواسون مكس فص','',140]
+  ['كرواسون سادة','',70],['كرواسون مكس جبن','',90],['كرواسون تركي','',105],['كرواسون سلامي','',105],['كرواسون مكس','',105],['كرواسون بيف بيكون','',120],['كرواسون تركي فص','',140],['كرواسون روزبيف','',140],['كرواسون مكس فص','',140]
  ],'food'],
  ['سلطات','🥗','#DDEFD2',[
   ['جرين سلاط','',90],['تونة سلاط','',170],['سيزار سلاط','',190],['باسطا تونة سلاط','',190]
@@ -426,11 +426,13 @@ const M=[ // كامل/خالي/كريمر = r ، نباتي (جوز هند/خ ل
   ['بروتين بار','',50],['بروتين بار ميلتي','',70],['ليجند بروتين بار','',70],['عصير فيت او','',30]
  ]]
 ];
+/* أصناف اتوقفت — بتتشال من السلة المحفوظة ومن «اطلب تاني» */
+const GONE=/بيبرون[يى]|^دونتس$|^كيك مانجو موس$/, isGone=l=>[l.n,...(l.o||[])].some(x=>GONE.test(x));
 const SAND={breads:['باجيت بني','باجيت كرافت','بيجل','توست ابيض','توست بني','راب','ساور دوف','شياباتا','فوكاتشا'],
- fill:['تركي عادي','سلامي','مكس عادي','بيبروني','بيف بيكون','تركي فص','روزبيف','مكس فص','مكس اختياري'],
- ny:[90,90,90,100,100,120,120,120,160], tx:[105,105,105,120,120,140,140,140,160]};
+ fill:['تركي عادي','سلامي','مكس عادي','بيف بيكون','تركي فص','روزبيف','مكس فص','مكس اختياري'],
+ ny:[90,90,90,100,120,120,120,160], tx:[105,105,105,120,140,140,140,160]};
 /* حشوات المكس الاختياري — من قائمة الاكسترا في Netwiz */
-const MIXF=[['حشوة مكس تركى عادى',0],['حشوة مكس تركى فص',0],['حشوة مكس سلامى',0],['حشوة مكس بيف بيكون',0],['حشوة مكس بيبرونى',0],['حشوة مكس روزبيف',0]], MIXX=[['حشوة مكس بيضة إكسترا',0]], MIX_N=2, MIXO='مكس اختياري';
+const MIXF=[['حشوة مكس تركى عادى',0],['حشوة مكس تركى فص',0],['حشوة مكس سلامى',0],['حشوة مكس بيف بيكون',0],['حشوة مكس روزبيف',0]], MIXX=[['حشوة مكس بيضة إكسترا',0]], MIX_N=2, MIXO='مكس اختياري';
 const SUGAR=['سادة','ع الريحة','مظبوط','زيادة','مانو','كراميل'];
 const MILK_R=['كامل الدسم','خالي الدسم','كريمر'], MILK_P=['جوز هند','خالي اللاكتوز','شوفان','لوز'];
 const EX_DRINK=[['شوت اسبريسو',22],['اكسترا حليب كامل الدسم',15],['اكسترا حليب خالي الدسم',15],['اكسترا حليب جوز هند',20],['اكسترا حليب خالي اللاكتوز',20],['اكسترا حليب شوفان',20],['اكسترا حليب لوز',20],['اكسترا حليب مكثف',20],['بيوريه فراولة',20],['بيوريه مانجو',20],['بيوريه كيوي',20],['بيوريه خوخ',20],['بيوريه اناناس',20],['بيوريه بلوبيري',20],['بيوريه باشون فروت',20],['بيوريه مكس بيري',20],['فليفر فانيليا',20],['فليفر كراميل',20],['فليفر بندق',20],['صوص كراميل',20],['صوص شوكليت',20],['صوص وايت شوكليت',20],['صوص نوتيلا',45],['صوص لوتس',45],['كريمة',20],['بولة ايس كريم',20]];
@@ -503,7 +505,7 @@ const T={
  sure:['متأكد؟ هتتشال كل الأصناف.','Sure? All items will be removed.'],yes:['أيوه فضّيها','Yes, clear'],no:['لأ','No'],
  noOrders:['لسه ما طلبتش حاجة من الموبايل ده.','No orders from this phone yet.'],cancelO:['إلغاء الطلب','Cancel order'],again:['اطلب تاني','Order again'],
  st_sent:['اتبعت للفرع','Sent to branch'],st_cancel:['اتطلب الإلغاء','Cancellation requested'],cancelNote:['الإلغاء بيتبعت للفرع على الواتساب، وبيتأكد لما الفرع يرد.','Cancellation is sent to the branch on WhatsApp and confirmed when they reply.'],
- cancelSure:['تلغي الطلب ده؟','Cancel this order?'],cancelGo:['أيوه، ابعت الإلغاء','Yes, send cancellation'],againDone:['الأصناف اتضافت للسلة ✓','Items added to cart ✓'],
+ cancelSure:['تلغي الطلب ده؟','Cancel this order?'],cancelGo:['أيوه، ابعت الإلغاء','Yes, send cancellation'],againGone:['في أصناف من الطلب ده مبقتش متاحة','Some items from this order are no longer available'],againDone:['الأصناف اتضافت للسلة ✓','Items added to cart ✓'],
  msgNote:['الرسالة بتتبعت للفرع بالعربي.','The message is sent to the branch in Arabic.']
 };
 let lang='ar';try{lang=localStorage.getItem('alex_lang')==='en'?'en':'ar'}catch(e){}
@@ -526,7 +528,7 @@ const num=n=>n.toLocaleString(lang==='en'?'en-US':'ar-EG');
 const fmt=n=>lang==='en'?num(n)+' EGP':num(n)+' ج';
 let cart=[],mode='delivery',curCat=-1,form={name:'',phone:'',area:'',addr:'',notes:'',pay:'cash',branch:''};
 const BR=()=>CFG.branches.find(b=>b.id===form.branch);
-try{const s=JSON.parse(localStorage.getItem('alex_cart')||'null');if(s){cart=s.cart||[];form={...form,...(s.form||{})};mode=s.mode||mode}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('alex_cart')||'null');if(s){cart=(s.cart||[]).filter(l=>!isGone(l));form={...form,...(s.form||{})};mode=s.mode||mode}}catch(e){}
 const save=()=>{try{localStorage.setItem('alex_cart',JSON.stringify({cart,form,mode}))}catch(e){}};
 
 /* ====== render menu ====== */
@@ -703,7 +705,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-clo
  if(b.id==='clearYes'){cart=[];confirmClear=false;save();renderBar();return openCart()}
  if(d.ask!==undefined){askCancel=+d.ask;return openOrders()}
  if(b.id==='cancelNo'){askCancel=null;return openOrders()}
- if(d.again!==undefined){for(const l of orders[+d.again].items){const f=cart.find(x=>x.k===l.k);f?f.q+=l.q:cart.push({...l})}save();renderBar();toast(t('againDone'));return openCart()}
+ if(d.again!==undefined){const its=orders[+d.again].items,ok=its.filter(l=>!isGone(l));for(const l of ok){const f=cart.find(x=>x.k===l.k);f?f.q+=l.q:cart.push({...l})}save();renderBar();toast(t(ok.length<its.length?'againGone':'againDone'));return openCart()}
  if(d.lq!==undefined){const l=cart[+d.lq];l.q+= +d.d;if(l.q<1)cart.splice(+d.lq,1);save();renderBar();return openCart()}
  if(d.more!==undefined) return close();
  if(b.id==='toCheckout') return openCheckout();
