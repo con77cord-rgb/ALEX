@@ -574,7 +574,7 @@ function drawItem(){view='item';const {p,sel,ex,q}=cur;
   ${p.d?`<p style="color:var(--mute);margin:8px 0 0">${esc(tr(p.d))}</p>`:''}${grp}${mixh}${exh}
   <div class="grp"><h4>${t('noteT')} <small>${t('opt')}</small></h4><input class="f" id="inote" placeholder="${t('noteP')}" value="${esc(cur.note)}"></div>
   <div class="foot"><div class="qty"><button data-q="-1" aria-label="${t('less')}">−</button><span>${num(q)}</span><button data-q="1" aria-label="${t('more')}">+</button></div>
-  <button class="big" id="addBtn" ${ready?'':'disabled style="opacity:.5"'}>${ready?t('add')+' · '+fmt(unit*q):t('mixNeed')}</button></div>`);
+  <button class="big" id="addBtn" ${ready?'':'disabled style="opacity:.5"'}>${ready?t('add')+' <span style="margin-inline-start:12px">'+fmt(unit*q)+'</span>':t('mixNeed')}</button></div>`);
  cur.unit=unit;
 }
 function addCur(){const {p,sel,ex,q}=cur; const note=($('#inote')||{}).value||'';
